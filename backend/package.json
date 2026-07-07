@@ -1,11 +1,14 @@
 {
-  "name": "gastos-backend-aws-listo",
+  "name": "gastos-backend-aws-ec2-configurado",
   "version": "1.0.0",
-  "description": "Backend Express.js + MongoDB + Mongoose listo para WebStorm y AWS EC2",
+  "description": "Backend Express.js + MongoDB listo para WebStorm y despliegue en AWS EC2 con DNS público configurado",
   "main": "servidor.js",
   "scripts": {
     "start": "node servidor.js",
-    "dev": "nodemon servidor.js"
+    "dev": "nodemon servidor.js",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop gastos-backend",
+    "pm2:logs": "pm2 logs gastos-backend"
   },
   "keywords": [
     "express",
@@ -19,7 +22,7 @@
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.5",
-    "dotenv": "^16.6.1",
+    "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "mongoose": "^8.9.5",
     "morgan": "^1.10.0"
