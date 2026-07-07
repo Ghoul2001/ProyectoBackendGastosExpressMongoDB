@@ -1,0 +1,64 @@
+### Inicio bonito /misitio
+GET http://localhost:3000/misitio
+
+### Inicio bonito /api
+GET http://localhost:3000/api
+
+### Estado del servidor
+GET http://localhost:3000/misitio/health
+
+### Consultar todos los gastos
+GET http://localhost:3000/misitio/gastos
+
+### Registrar gasto
+POST http://localhost:3000/misitio/gastos
+Content-Type: application/json
+
+{
+  "tipo": "Salud",
+  "ruc": "1714032789001",
+  "empresa": "Fybeca",
+  "monto": 354,
+  "descripcion": "Compra de medicinas"
+}
+
+### Consultar gastos por tipo
+GET http://localhost:3000/misitio/gastos/tipo/Salud
+
+### Consultar gasto por ID
+GET http://localhost:3000/misitio/gastos/PEGAR_ID_AQUI
+
+### Actualizar gasto por ID
+PUT http://localhost:3000/misitio/gastos/PEGAR_ID_AQUI
+Content-Type: application/json
+
+{
+  "tipo": "Educacion",
+  "ruc": "1798732564001",
+  "empresa": "Universidad Politecnica Salesiana",
+  "monto": 3500,
+  "descripcion": "Pago actualizado de matricula"
+}
+
+### Eliminar gasto por ID
+DELETE http://localhost:3000/misitio/gastos/PEGAR_ID_AQUI
+
+### Consultar usuarios
+GET http://localhost:3000/misitio/usuarios
+
+### Registrar usuario
+POST http://localhost:3000/misitio/usuarios
+Content-Type: application/json
+
+{
+  "nombre": "Juan Perez",
+  "cedula": "1714032718",
+  "email": "jperez@gmail.com",
+  "periodo": 2025,
+  "gastos": [
+    { "salud": 320 },
+    { "educacion": 1320 },
+    { "vivienda": 320 }
+  ],
+  "ingresos": 25000
+}
